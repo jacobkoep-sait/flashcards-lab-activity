@@ -57,7 +57,7 @@ export default function ResultsScreen() {
           title="Home"
           onPress={() => {
             actions.clearSession();
-            router.dismissAll();
+            router.back();
           }}
         />
       </View>

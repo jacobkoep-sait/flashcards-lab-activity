@@ -381,7 +381,7 @@ File: `app/study/results.tsx`
 Buttons:
 
 - Study Again → calls `restartDeck()` and navigates to `/study` (using `router.replace()`)
-- Home → calls `clearSession()` and `router.dismissAll()` to pop everything except the first screen from the stack
+- Home → calls `clearSession()` and `router.back()` to go back to the home screen
 
 ---
 
@@ -2447,14 +2447,14 @@ We don’t want users to press back and end up in old results screens.
 This should:
 
 1. clear the session (but keep stats)
-2. go home / dismiss navigation stack
+2. go home (back)
 
 Pseudocode:
 
 ```
 onPress:
   actions.clearSession()
-  dismiss all / go home
+  go back using router
 ```
 
 Why clear session:
