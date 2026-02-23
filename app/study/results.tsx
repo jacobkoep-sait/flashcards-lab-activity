@@ -56,7 +56,7 @@ export default function ResultsScreen() {
         <AppButton
           title="Home"
           onPress={() => {
-            actions.goHome();
+            actions.clearSession();
             router.dismissAll();
           }}
         />

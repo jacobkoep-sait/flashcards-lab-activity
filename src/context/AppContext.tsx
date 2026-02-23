@@ -14,7 +14,7 @@ type AppActions = {
     isLastQuestion: boolean,
   ) => void;
   restartDeck: () => void;
-  goHome: () => void;
+  clearSession: () => void;
 };
 
 type AppContextValue = {
@@ -149,7 +149,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
     },
 
-    goHome() {
+    clearSession() {
       setState((s) => ({
         ...s,
         session: null,

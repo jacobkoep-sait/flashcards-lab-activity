@@ -9,7 +9,3 @@ export async function loadJson(key: string): Promise<any> {
   if (!raw) return null;
   return JSON.parse(raw);
 }
-
-export async function remove(key: string): Promise<void> {
-  await AsyncStorage.removeItem(key);
-}
