@@ -1,6 +1,6 @@
 // src/context/AppContext.tsx
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { loadJson, saveJson } from "../services/storage";
 import type { AppState, DeckId, QuestionId, StatsEntry } from "../types";
 
 const STORAGE_KEY = "flashcards.appState.v1";
@@ -50,9 +50,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const load = async () => {
       try {
-        const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const saved = JSON.parse(raw) as any;
+        const saved = await loadJson(STORAGE_KEY);
+        if (saved) {
           setState({
             dataLoaded: true,
             session: saved.session ?? null,
@@ -76,7 +75,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     const save = async () => {
       try {
-        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        await saveJson(STORAGE_KEY, state);
       } catch (e) {
         console.log("Error saving state: ", e);
       }
