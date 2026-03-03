@@ -1533,7 +1533,7 @@ If AsyncStorage returns null, you still must set `dataLoaded: true`.
 </details>
 
 <details>
-  <summary><strong>app/index.tsx</strong> (Home Screen)</summary>
+  <summary><strong>app/index.tsx</strong></summary>
 
 ### Purpose of This File
 
